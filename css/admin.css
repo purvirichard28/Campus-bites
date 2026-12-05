@@ -1,0 +1,187 @@
+/* ============================================================
+   CampusBites — css/admin.css
+   Admin SPA specific styles
+   ============================================================ */
+
+/* ── Menu Management Table ───────────────────────────────── */
+.menu-table-wrapper {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.table-controls {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface);
+  gap: var(--space-4); flex-wrap: wrap;
+}
+
+.table-responsive { width: 100%; overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; min-width: 800px; text-align: center; }
+
+.admin-table th {
+  padding: 14px var(--space-4);
+  font-size: var(--font-size-xs); font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.05em; background: var(--surface); border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.admin-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--font-size-sm); color: var(--text-dark);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover { background: var(--surface); }
+
+.item-name-cell { display: flex; align-items: center; gap: 12px; }
+.item-emoji-box {
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+/* Inline Actions */
+.action-btns { display: flex; gap: 8px; }
+.btn-icon-sm {
+  width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); color: var(--text-muted);
+}
+.btn-icon-sm:hover { color: var(--primary); border-color: var(--primary); background: var(--surface); }
+.btn-icon-sm.danger:hover { color: var(--error); border-color: var(--error); background: var(--error-bg); }
+
+/* Availability Toggle inside table */
+.avail-toggle {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 4px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600;
+  border: 1.5px solid transparent; transition: var(--transition);
+}
+.avail-toggle[data-state="true"] { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+.avail-toggle[data-state="false"] { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+
+/* ── Order Kanban/List ───────────────────────────────────── */
+.order-filter-tabs {
+  display: flex; gap: var(--space-2); margin-bottom: var(--space-4); overflow-x: auto; padding-bottom: var(--space-2);
+}
+.filter-tab {
+  padding: 6px 14px; border-radius: var(--radius-pill); font-size: var(--font-size-sm); font-weight: 600;
+  cursor: pointer; background: var(--white); border: 1.5px solid var(--border); color: var(--text-muted); transition: var(--transition);
+  white-space: nowrap; display: flex; align-items: center; gap: 6px;
+}
+.filter-tab:hover { border-color: var(--primary); color: var(--primary); }
+.filter-tab.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+.filter-tab-count {
+  background: rgba(0,0,0,0.1); padding: 0 6px; border-radius: 10px; font-size: 11px;
+}
+.filter-tab.active .filter-tab-count { background: rgba(255,255,255,0.25); color: #fff; }
+
+.orders-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-4);
+}
+
+.admin-order-card {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+.order-card-header {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px dashed var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface);
+}
+.order-id-txt { font-weight: 700; font-size: var(--font-size-md); font-family: monospace; }
+.order-time-slot { font-size: var(--font-size-xs); font-weight: 600; padding: 2px 6px; background: rgba(0,0,0,0.05); border-radius: 4px; }
+
+.order-card-body { padding: var(--space-4); flex: 1; }
+.order-items-list { font-size: var(--font-size-sm); color: var(--text-dark); margin-bottom: var(--space-3); line-height: 1.6; }
+
+.order-card-footer {
+  padding: var(--space-4); border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  background: #fafafa;
+}
+.footer-row { display: flex; justify-content: space-between; align-items: center; }
+.order-total-txt { font-size: var(--font-size-lg); font-weight: 800; color: var(--text-dark); }
+
+/* Status-specific action buttons */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.btn-reject { background: var(--error-bg); color: var(--error); border-color: var(--error-bg); }
+.btn-reject:hover { background: var(--error); color: var(--white); }
+
+/* ── Token Verification Strip ────────────────────────────── */
+.token-verify-strip {
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px dashed var(--border-dark);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  display: flex; gap: var(--space-2);
+}
+.token-verify-strip input {
+  flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 8px; font-size: 16px; font-weight: 700; font-family: monospace; text-align: center; letter-spacing: 2px;
+}
+
+/* ── Analytics Charts ────────────────────────────────────── */
+.chart-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); margin-bottom: var(--space-6);
+}
+.chart-card {
+  background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--border);
+  padding: var(--space-5); box-shadow: var(--shadow-sm);
+}
+.chart-title { font-size: var(--font-size-md); font-weight: 700; margin-bottom: var(--space-4); }
+.chart-container { position: relative; height: 300px; width: 100%; }
+
+/* Smart Insights Grid */
+.insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.insight-box {
+  padding: var(--space-4); border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); display: flex; flex-direction: column; gap: var(--space-2);
+}
+.insight-header { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: .05em; }
+.insight-icon { font-size: 20px; }
+.insight-list { font-size: var(--font-size-sm); }
+.insight-list li { padding: 6px 0; border-bottom: 1px dashed var(--border-dark); display: flex; justify-content: space-between; }
+.insight-list li:last-child { border-bottom: none; }
+
+/* ── Review List (Admin) ─────────────────────────────────── */
+.admin-review-card {
+  padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius);
+  margin-bottom: var(--space-3); background: var(--white);
+}
+
+@media (max-width: 1024px) {
+  .chart-grid { grid-template-columns: 1fr; }
+  .insights-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .orders-grid { grid-template-columns: 1fr; }
+  .table-controls { flex-direction: column; align-items: stretch; }
+  
+  /* Stack Dashboard Overview Cards */
+  .grid.grid-cols-4, .grid-4 { 
+    grid-template-columns: 1fr 1fr !important; 
+    gap: var(--space-4);
+  }
+  
+  .card-body { padding: var(--space-4); }
+  .admin-table { min-width: 600px; } /* Slightly reduce width for horizontal scroll */
+  
+  .page-header { flex-direction: column; align-items: flex-start !important; gap: var(--space-4); }
+}
+
+@media (max-width: 480px) {
+  .grid.grid-cols-4, .grid-4 { 
+    grid-template-columns: 1fr !important;
+  }
+}
